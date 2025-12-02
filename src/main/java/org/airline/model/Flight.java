@@ -3,27 +3,28 @@ package org.airline.model;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 
-import java.util.Arrays;
-import java.util.Objects;
-
 @Data
 @AllArgsConstructor
 public class Flight {
-    private int number;
+    private int numberFligth;
     private String origin;
     private String destination;
     private String gate;
     private Passenger[] passengers;
 
+
     public void showInfo() {
-        System.out.println("Número " + number);
+        System.out.println("Número " + numberFligth);
         System.out.println("Origen " + origin);
         System.out.println("Destino " + destination);
         System.out.println("Puerta " + gate);
         System.out.println("Pasajeros:  ");
+        int n = 1;
 
         for (Passenger passenger : passengers) {
+            System.out.println("        Pasajero " + n + ":");
             passenger.showInfo();
+            n++;
 
         }
     }
