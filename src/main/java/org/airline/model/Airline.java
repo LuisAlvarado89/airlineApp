@@ -3,37 +3,29 @@ package org.airline.model;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 
-import java.util.Arrays;
-import java.util.Objects;
-
 @Data
 @AllArgsConstructor
 public class Airline {
     private String name;
     private Flight[] flights;
 
-
-    public void showInfo() {
-        System.out.println("Aerolínea " + name + ".Vuelos: ");
+    public void showFlights() {
         for (Flight flight : flights) {
             flight.showInfo();
-
         }
     }
 
-    public void showFlightsFromOrigin(String origin) {
-        System.out.println("Vuelo con origen: ");
-        for (Flight fligth : flights) {
-            if (fligth.getOrigin().equals(origin)) {
-                fligth.showInfo();
+    public void showFlightFromOrigin(String origin) {
+        for (Flight flight : flights) {
+            if (flight.getOrigin().equals(origin)) {
+                flight.showInfo();
             }
         }
-
     }
 
     public Flight findFlight(int flightNumber) {
         for (Flight flight : flights) {
-            if (flight.getNumberFligth() == flightNumber) {
+            if (flight.getNumberFlight() == flightNumber) {
                 return flight;
             }
         }
@@ -50,29 +42,38 @@ public class Airline {
 
     public Integer getPassengerSeat(int flightNumber, String nif) {
         Flight flight = findFlight(flightNumber);
-        if (flight != null) {
+        if (flight == null) {
+            System.out.println("El vuelo no existe");
+            return null;
+        } else {
             Passenger passenger = flight.findPassenger(nif);
-            if (passenger != null) {
+            if (passenger == null) {
+                System.out.println("El pasajero no está registrado en el vuelo");
+                return null;
+            } else {
                 return passenger.getSeat();
             }
         }
-        return null;
     }
 
     public void updateSeatNumber(int flightNumber, String nif, int seatNumber) {
         Flight flight = findFlight(flightNumber);
-        if (flight != null) {
-            Passenger passenger = flight.findPassenger(nif);
-            if (passenger != null) {
-                passenger.setSeat(seatNumber);
-            } else {
-                System.out.println("No se ha encontrado el pasajero" + nif);
-            }
+        if (flight == null) {
+            System.out.println("Parece que el vuelo que buscas no existe");
         } else {
-            System.out.println("No se ha encontrado el vuelo" + flightNumber);
+            Passenger passenger = flight.findPassenger(nif);
+            if (passenger == null) {
+                System.out.println("Parece que el pasajero que buscas en este vuelo no existe");
+            } else {
+                passenger.setSeat(seatNumber);
+                System.out.println("ACTUALIZADO!!");
+            }
         }
     }
 }
+
+    
+
 
 
 

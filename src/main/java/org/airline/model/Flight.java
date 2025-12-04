@@ -48,4 +48,8 @@ public class Flight {
         }
         return null;
     }
+
+    public int getNumberFlight() {
+        return numberFligth;
+    }
 }
