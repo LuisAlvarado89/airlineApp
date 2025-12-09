@@ -6,18 +6,32 @@ import org.airline.model.Airline;
 import org.airline.readers.AirlineReader;
 
 import java.util.Scanner;
+
 @Data
 @AllArgsConstructor
 public class AirlineAppMenu {
     private final Scanner scanner;
     private final AirlineReader airlineReader;
 
-
+    private int chooseOption() {
+        int option;
+        System.out.println("Elija una opción");
+        System.out.println("1. Muestra todos los Vuelos");
+        System.out.println("2. Vuelos Origen");
+        System.out.println("3. Vuelos de un Pasajero");
+        System.out.println("4. Asiento de Pasajero");
+        System.out.println("5. Cambiar Asiento Pasajero");
+        System.out.println("6. Salir. . .");
+        option = scanner.nextInt();
+        scanner.nextLine();
+        return option;
+    }
 
 
     public void run() {
         Airline airline = airlineReader.read();
         int option;
+
 
         do {
             option = chooseOption();
@@ -56,7 +70,8 @@ public class AirlineAppMenu {
         String nif = scanner.nextLine();
         airline.showPassengerFlights(nif);
     }
-    public void showPassengerSeat(Airline airline){
+
+    public void showPassengerSeat(Airline airline) {
         System.out.println("Número de vuelo");
         int flightNumber = scanner.nextInt();
         scanner.nextLine();
@@ -67,32 +82,23 @@ public class AirlineAppMenu {
         airline.findFlight(flightNumber).findPassenger(nif);
         System.out.println("Su asiento es: " + seat);
     }
-    public void changeSeat(Airline airline){
-        System.out.println("Número de Vuelo");
+
+    public void changeSeat(Airline airline) {
+        System.out.println("Cual es el número del vuelo");
         int flightNumber = scanner.nextInt();
         scanner.nextLine();
-        System.out.println("Introduzca su Nif");
+        System.out.println("Cual es su nif?");
         String nif = scanner.nextLine();
         airline.findFlight(flightNumber).findPassenger(nif).showInfo();
-        System.out.println("Asignando nuevo asiento ?");
-
-
-    }
-
-
-    private int chooseOption() {
-        int option;
-        System.out.println("Elija una opción");
-        System.out.println("1. Muestra todos los Vuelos");
-        System.out.println("2. Vuelos Origen");
-        System.out.println("3. Vuelos de un Pasajero");
-        System.out.println("4. Asiento de Pasajero");
-        System.out.println("5. Cambiar Asiento Pasajero");
-        System.out.println("6. Salir. . .");
-        option = scanner.nextInt();
+        System.out.println("A que asiento se desea cambiar");
+        int seat = scanner.nextInt();
         scanner.nextLine();
-        return option;
+        airline.updateSeatNumber(flightNumber, nif, seat);
+
+
     }
 
 }
+
+
 

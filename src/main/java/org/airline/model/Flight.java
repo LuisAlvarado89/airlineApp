@@ -6,7 +6,7 @@ import lombok.Data;
 @Data
 @AllArgsConstructor
 public class Flight {
-    private int numberFligth;
+    private int FligthNumber;
     private String origin;
     private String destination;
     private String gate;
@@ -14,7 +14,7 @@ public class Flight {
 
 
     public void showInfo() {
-        System.out.println("Número " + numberFligth);
+        System.out.println("Número " + FligthNumber);
         System.out.println("Origen " + origin);
         System.out.println("Destino " + destination);
         System.out.println("Puerta " + gate);
@@ -50,6 +50,6 @@ public class Flight {
     }
 
     public int getNumberFlight() {
-        return numberFligth;
+        return FligthNumber;
     }
 }
