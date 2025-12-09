@@ -33,6 +33,7 @@ public class FlightReader {
         Passenger[] passengers = new Passenger[numPassengers];
         for (int i = 0; i < passengers.length; i++) {
             passengers[i] = passengerReader.read();
+
         }
         return new Flight(numFlight, origin, destination, gate, passengers);
     }
