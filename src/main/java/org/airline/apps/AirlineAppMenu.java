@@ -15,7 +15,7 @@ public class AirlineAppMenu {
 
 
 
-    public int run() {
+    public void run() {
         Airline airline = airlineReader.read();
         int option;
 
@@ -38,7 +38,6 @@ public class AirlineAppMenu {
         }
         while (option != 6);
 
-        return option;
     }
 
     public void showFlights(Airline airline) {
