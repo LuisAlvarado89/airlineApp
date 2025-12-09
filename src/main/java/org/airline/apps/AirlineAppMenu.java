@@ -34,6 +34,7 @@ public class AirlineAppMenu {
 
 
         do {
+
             option = chooseOption();
             if (option == 1) {
                 showFlights(airline);

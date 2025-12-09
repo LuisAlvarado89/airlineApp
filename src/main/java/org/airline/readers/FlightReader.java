@@ -15,7 +15,6 @@ public class FlightReader {
         this.scanner = scanner;
         this.passengerReader = passengerReader;
     }
-
     public Flight read() {
         System.out.println("Introduce los datos del vuelo");
         System.out.println("Número de vuelo:");
