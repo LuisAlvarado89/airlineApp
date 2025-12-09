@@ -1,9 +1,13 @@
 package org.airline.readers;
 
+import lombok.AllArgsConstructor;
+import lombok.Data;
 import org.airline.apps.AirlineAppMenu;
 
 import java.util.Scanner;
 
+@Data
+@AllArgsConstructor
 public class AirlineAppMenuMain {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);

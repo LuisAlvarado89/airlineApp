@@ -1,9 +1,13 @@
 package org.airline.readers;
 
+import lombok.AllArgsConstructor;
+import lombok.Data;
 import org.airline.model.Passenger;
 
 import java.util.Scanner;
 
+@Data
+@AllArgsConstructor
 public class PassengerReader {
     private final Scanner scanner;
 
