@@ -5,7 +5,7 @@ import lombok.Data;
 import org.airline.model.Airline;
 import org.airline.model.Flight;
 import org.airline.model.Passenger;
-import org.airline.readers.AirlineReader;
+import org.airline.readers.scanner.ScannerAirlineReader;
 
 import java.util.Scanner;
 
@@ -14,10 +14,10 @@ import java.util.Scanner;
 
 public class AirlineApp1 {
     private final Scanner scanner;
-    private final AirlineReader airlineReader;
+    private final ScannerAirlineReader scannerAirlineReader;
 
     public void run() {
-        Airline airline = airlineReader.read();
+        Airline airline = scannerAirlineReader.read();
         System.out.println("Número de vuelo");
         int fligthNumber = scanner.nextInt();
         scanner.nextLine();

@@ -3,7 +3,7 @@ package org.airline.apps;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import org.airline.model.Airline;
-import org.airline.readers.AirlineReader;
+import org.airline.readers.scanner.ScannerAirlineReader;
 
 import java.util.Scanner;
 
@@ -11,7 +11,7 @@ import java.util.Scanner;
 @AllArgsConstructor
 public class AirlineAppMenu {
     private final Scanner scanner;
-    private final AirlineReader airlineReader;
+    private final ScannerAirlineReader scannerAirlineReader;
 
     private int chooseOption() {
         int option;
@@ -29,7 +29,7 @@ public class AirlineAppMenu {
 
 
     public void run() {
-        Airline airline = airlineReader.read();
+        Airline airline = scannerAirlineReader.read();
         int option;
 
 
