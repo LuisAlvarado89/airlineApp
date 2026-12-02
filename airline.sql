@@ -1,4 +1,4 @@
-CREATE DATABASE aerolinea;
+CREATE DATABASE airline;
 USE aerolinea;
 
 CREATE TABLE airline (
