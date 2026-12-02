@@ -1,5 +1,5 @@
-CREATE DATABASE aerolinea;
-USE aerolinea;
+CREATE DATABASE airline;
+USE airline;
 
 CREATE TABLE airline (
     id INT AUTO_INCREMENT PRIMARY KEY,
