@@ -1,3 +1,4 @@
 ### Actualizar el proyecto desde IntelliJ IDEA
 
-Pulsa <kbd>Ctrl</kbd> + <kbd>T</kbd> en Windows/Linux (o <kbd>Cmd</kbd> + <kbd>T</kbd> en macOS) para hacer **Git Pull** y traer los últimos cambios.
+> [!TIP]
+> **Atajo rápido en IntelliJ:** Usa <kbd>Ctrl</kbd> + <kbd>T</kbd> (<kbd>Cmd</kbd> + <kbd>T</kbd> en Mac) para descargar los últimos cambios del repositorio remoto al instante.
